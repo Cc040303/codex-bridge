@@ -17,8 +17,9 @@ def render_previews(docx_path: Path, pdf_path: Path, preview_dir: Path, dpi: int
     pdf_path = pdf_path.resolve()
     preview_dir = preview_dir.resolve()
     preview_dir.mkdir(parents=True, exist_ok=True)
-    for old in preview_dir.glob("*.png"):
-        old.unlink()
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    if any(preview_dir.glob("page_*.png")) or pdf_path.exists():
+        raise FileExistsError("Choose a new PDF name and a fresh preview folder")
 
     try:
         import win32com.client
@@ -36,11 +37,13 @@ def render_previews(docx_path: Path, pdf_path: Path, preview_dir: Path, dpi: int
     except Exception as exc:
         print(f"Word COM unavailable ({exc}); falling back to LibreOffice headless...")
         soffice = shutil.which("soffice") or r"C:\Program Files\LibreOffice\program\soffice.exe"
+        auto_pdf = pdf_path.parent / (docx_path.stem + ".pdf")
+        if auto_pdf.exists():
+            raise FileExistsError(auto_pdf)
         subprocess.run(
             [soffice, "--headless", "--convert-to", "pdf", "--outdir", str(pdf_path.parent), str(docx_path)],
             check=True,
         )
-        auto_pdf = pdf_path.parent / (docx_path.stem + ".pdf")
         if auto_pdf != pdf_path and auto_pdf.exists():
             auto_pdf.replace(pdf_path)
 

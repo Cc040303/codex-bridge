@@ -1,142 +1,35 @@
-# antigravity-codex-work-skill
+# Codex Bridge
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+从 Antigravity 或其他本地 Agent 调用当前用户的 Codex CLI。支持 SKILL.md、命令行和 MCP stdio。由调用方确定目标与验收方式，由本机 Codex 执行。延续原 antigravity-codex-work-skill 的科研协作、代码审查和 IEEE 排版能力。
 
-An Antigravity Agent Skill that orchestrates a **CPU–GPU dual-agent collaborative research & engineering workflow** between **Google Antigravity (CPU)** and **OpenAI Codex CLI (GPU)** inside a shared Git workspace, featuring optional `nature-*` scientific skill orchestration, MATLAB / OriginPro desktop automation guardrails, independent `codex exec review` code audit loops, and publication-grade **IEEE Transactions two-column Word (`.docx`)** compilation.
+## 快速开始
 
----
+1. 准备 Python 3.10+，在本机安装并登录 Codex CLI。命令行入口无第三方 Python 依赖。
+2. 将 codex-bridge 文件夹复制到宿主的技能目录，或从仓库根目录运行以下命令。
 
-## Showcase Preview / 完整实例效果预览
-
-Included in [examples/ieee_pinn_heat_conduction/](./examples/ieee_pinn_heat_conduction/) is a full end-to-end IEEE Transactions research paper (*FMC-PINN for 2D Transient Heat Conduction Surrogate Modeling and Diffusivity Inversion*) collaboratively planned, executed across 175 CUDA runs + MATLAB R2025b, code-reviewed, plotted, and compiled into a 12-page two-column `.docx` & `.pdf`:
-
-| AI Schematic + Vector Architecture (`Fig. 1`) | Multiscale PINNacle Benchmark (`Fig. 2`) |
-| --- | --- |
-| ![Fig. 1](./examples/ieee_pinn_heat_conduction/figures/fig1_framework.png) | ![Fig. 2](./examples/ieee_pinn_heat_conduction/figures/fig2_multiscale_benchmark.png) |
-
-| IEEE Two-Column Page 1 (Title + 2-Col Body) | IEEE Two-Column Page 3 (OMML Equations `(1)`–`(7)`) | IEEE Two-Column Page 5 (Spanned `TABLE I`) |
-| --- | --- | --- |
-| ![Page 1](./examples/ieee_pinn_heat_conduction/manuscript/page_previews/page_01.png) | ![Page 3](./examples/ieee_pinn_heat_conduction/manuscript/page_previews/page_03.png) | ![Page 5](./examples/ieee_pinn_heat_conduction/manuscript/page_previews/page_05.png) |
-
-> Browse the complete showcase (task briefs, PyTorch/MATLAB code, independent Codex code review report, 5-seed CSV tables, all 6 figures, 12 rendered page previews, and final `.docx`/`.pdf`) in [examples/ieee_pinn_heat_conduction/README.md](./examples/ieee_pinn_heat_conduction/README.md).
-
----
-
-## Architecture / 协作分工
-
-| Agent | Role | Responsibilities |
-| --- | --- | --- |
-| **Antigravity (CPU)** | Planner, Verifier, Author, Typesetter | Initializes shared Git workspace & contracts, dispatches serial phase briefs to Codex CLI, verifies citations/DOIs, authors & polishes manuscripts, compiles two-column IEEE `.docx`/`.pdf`, visually inspects every rendered page. |
-| **Codex CLI (GPU)** | Compute, Desktop Bridge, Plotter, Reviewer | Runs dataset preprocessing, PyTorch/CUDA multi-seed training, statistical aggregation, MATLAB / OriginPro / AI schematic pipelines, and independent `codex exec review` code audits. |
-
----
-
-## Repository Structure / 目录结构
-
-```text
-antigravity-codex-work-skill/
-├── SKILL.md                                         # Antigravity Skill main definition
-├── README.md                                        # Documentation & showcase overview
-├── LICENSE                                          # MIT Open-Source License
-├── .gitignore                                       # Blocks credentials, tokens, and local configs
-├── config/
-│   ├── codex_config.example.toml                    # Sanitized Codex CLI config template (no secrets)
-│   └── requirements.txt                             # Python dependencies (md-to-word-docx, python-docx, pymupdf, pywin32)
-├── references/
-│   ├── codex_cli_dispatch_and_safety.md             # Safe serial Codex CLI dispatch & stdin hygiene
-│   ├── desktop_apps_matlab_origin_com.md            # MATLAB / OriginPro COM & AI schematic playbook
-│   └── ieee_nature_skill_manuscript_pipeline.md     # IEEE Transactions + nature-* manuscript pipeline
-├── resources/
-│   └── ieee_transactions_format.txt                 # md-to-word IEEE Transactions style config
-├── scripts/
-│   ├── find_and_run_codex.ps1                       # Windows Codex CLI resolver & non-hanging wrapper
-│   ├── apply_ieee_twocolumn.py                      # OOXML IEEE US Letter two-column converter & auditor
-│   └── render_docx_previews.py                      # Word COM / LibreOffice PDF + 180-DPI PNG renderer
-└── examples/
-    └── ieee_pinn_heat_conduction/                   # Full end-to-end showcase (code, briefs, 6 figures, 12-page IEEE .docx/.pdf & previews)
+```sh
+python codex-bridge/scripts/bridge.py check
+python codex-bridge/scripts/bridge.py exec --workspace "." --prompt "只读检查项目并说明如何运行测试"
 ```
 
----
+3. 查看[中文接入指南](codex-bridge/references/integration.md)，了解 MCP、权限、用户环境、会话续接和 PowerShell 迁移。查看[科研流程](codex-bridge/references/research.md)了解可选依赖。
 
-## Installation / 安装方法
+可直接给主 Agent 的示例指令
 
-### 1. Install the Skill into Antigravity
+> 使用 codex-bridge 调用我的本机 Codex，审查当前项目未提交的改动。不要修改文件。请核实它提出的问题，按严重程度列出文件、行号和复现步骤。
 
-Clone or copy this repository into your Antigravity user skills directory:
+## 验证
 
-- **Windows**: `%USERPROFILE%\.gemini\config\skills\antigravity-codex-work-skill\`
-- **macOS / Linux**: `~/.gemini/config/skills/antigravity-codex-work-skill/`
+从仓库根目录运行。后两项需要安装 MCP Python SDK，建议使用独立虚拟环境。测试不请求模型。
 
-```bash
-git clone https://github.com/Cc040303/antigravity-codex-work-skill ~/.gemini/config/skills/antigravity-codex-work-skill
+```sh
+python -B tests/test_bridge.py
+python -B tests/test_jobs.py
+python -B tests/test_mcp.py
 ```
 
-### 2. Install Prerequisites
+适配器和任务状态测试使用模拟执行端。MCP 测试通过 stdio 启动服务并查询真实 CLI 版本。开发时在 Windows、Python 3.11、Codex CLI 0.177.1 和 MCP 1.30.0 上验证。不同 CLI 版本请核对 exec --help。未覆盖全部客户端和操作系统。
 
-- **Antigravity** (signed in with your own account)
-- **OpenAI Codex CLI** (`codex` signed in locally via official login — never store `auth.json` or API keys inside this repo)
-- **Python 3.10+** with script dependencies:
-  ```bash
-  pip install -r config/requirements.txt
-  ```
-- *(Optional)* **Microsoft Word** (recommended for exact Word COM PDF rendering) or **LibreOffice**, **MATLAB**, **OriginPro**, and companion `nature-*` scientific skills (`nature-writing`, `nature-polishing`, `nature-statistics`, `nature-figure`, `nature-ref-verifier`).
+examples/ieee_pinn_heat_conduction 是保留的历史案例，其中的旧命令、模型与路径仅反映原项目。案例数据和论文结论未重新复核。发布到公共仓库前请确认案例、论文和图片的公开范围。技能安装只需要 codex-bridge 目录。
 
-### 3. Configure Codex CLI (Optional Template)
-
-Review [config/codex_config.example.toml](./config/codex_config.example.toml) and merge any desired defaults (`sandbox_mode`, `model`, `model_reasoning_effort`, `service_tier`) into your local `~/.codex/config.toml`. Replace all `<...>` placeholders with your own paths.
-
----
-
-## Quick Usage / 快速使用
-
-### Check Codex CLI Detection (Windows PowerShell)
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/find_and_run_codex.ps1 -Mode check
-```
-
-### Dispatch a Phase Task Brief to Codex CLI
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/find_and_run_codex.ps1 `
-  -Workspace "C:\path\to\my-project" `
-  -Mode exec `
-  -BriefFile "C:\path\to\my-project\docs\codex_phase1_task.md" `
-  -OutputFile "C:\path\to\my-project\results\codex_phase1_report.md" `
-  -Model "gpt-6.2-sol" `
-  -ReasoningEffort "high" `
-  -Sandbox "workspace-write"
-```
-
-> Pass `-Sandbox danger-full-access` only when explicitly driving host desktop COM software (e.g., OriginPro or MATLAB).
-
-### Run Independent Codex Code Review on `HEAD`
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/find_and_run_codex.ps1 `
-  -Workspace "C:\path\to\my-project" `
-  -Mode review `
-  -OutputFile "C:\path\to\my-project\results\codex_code_review.md"
-```
-
-### Compile IEEE Two-Column `.docx` & Page Previews
-
-```powershell
-md-to-word manuscript\manuscript.md -f resources\ieee_transactions_format.txt -o manuscript\Base_SingleCol.docx --json
-python scripts\apply_ieee_twocolumn.py manuscript\Base_SingleCol.docx IEEE_Transactions_Final.docx
-python scripts\render_docx_previews.py IEEE_Transactions_Final.docx IEEE_Transactions_Final.pdf manuscript\page_previews
-```
-
----
-
-## Security & Account Safety / 安全说明
-
-- This repository contains **zero** API keys, OAuth tokens, credentials, personal emails, or machine-specific paths.
-- Both Antigravity and Codex CLI authenticate independently through their official local login states. Never commit `~/.codex/auth.json`, `.env`, or local `config.toml` files.
-- Always keep `codex exec` dispatches serial and batched per phase to maintain account safety and avoid rate-limit storms.
-
----
-
-## License
-
-Released under the [MIT License](./LICENSE).
+MIT 许可见 [LICENSE](LICENSE)。

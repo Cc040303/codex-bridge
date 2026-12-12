@@ -29,3 +29,7 @@ desktop.ini
 # Temporary scratch directory (do NOT ignore examples/)
 tmp/
 scratch/
+
+# Local Codex state and runtime logs
+.codex/
+*.log
