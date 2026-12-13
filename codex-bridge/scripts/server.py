@@ -5,8 +5,17 @@ from pathlib import Path
 from threading import Lock
 from uuid import uuid4
 
-from mcp.server.fastmcp import FastMCP
-from bridge import dispatch
+try:
+    from mcp.server.fastmcp import FastMCP
+except ModuleNotFoundError as exc:
+    if exc.name != "mcp":
+        raise
+    raise SystemExit('Install MCP support from the repository: python -m pip install ".[mcp]"') from exc
+
+if __package__:
+    from .bridge import dispatch
+else:
+    from bridge import dispatch
 
 server = FastMCP("codex-bridge")
 pool = ThreadPoolExecutor(max_workers=1)
@@ -72,7 +81,8 @@ def codex_status(job_id: str, wait_seconds: int = 15) -> dict[str, object]:
     return dict(result, pending=False, job_id=job_id)
 
 
-if __name__ == "__main__":
+def main():
+    global args, root
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", required=True, type=Path)
     parser.add_argument("--allow-write", action="store_true")
@@ -84,3 +94,6 @@ if __name__ == "__main__":
         parser.error("Invalid workspace or timeout")
     server.run(transport="stdio")
 
+
+if __name__ == "__main__":
+    main()

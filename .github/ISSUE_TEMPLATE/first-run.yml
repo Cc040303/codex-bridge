@@ -1,0 +1,39 @@
+name: First run or bug / 试用反馈与问题
+description: Report a reproducible issue without sharing secrets. 请勿附上凭证或私有数据。
+body:
+  - type: markdown
+    attributes:
+      value: "For security reports, see SECURITY.md instead. 安全问题请勿公开提交。"
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / 运行环境
+      description: OS, Python, Codex CLI version, relevant client and bridge revision. No private paths.
+      placeholder: Windows 11, Python 3.11, Codex CLI version, MCP host, commit
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: Route / 接入方式
+      options:
+        - Skill
+        - CLI
+        - MCP stdio
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal steps / 最小复现步骤
+      description: Use a public example. Remove private paths, IDs, keys, prompts and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected vs. actual / 预期与实际结果
+      description: What worked, where did you get stuck, and what would help?
+    validations:
+      required: true
