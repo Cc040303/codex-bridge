@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md) · [MIT](LICENSE) · [快速开始](#start) · [完整科研案例](examples/ieee_pinn_heat_conduction/README.md)
 
-让 Antigravity 或其他本地 Agent 调用你已登录的 Codex CLI。主 Agent 可以把代码审查、实验计算或绘图交给 Codex，继续处理其他工作，再按任务 ID 取回结果。
+让本地 Agent 通过技能、Shell 命令或 MCP，把任务交给你已登录的 Codex CLI。主 Agent 可以把代码审查、实验计算或绘图交给 Codex，继续处理其他工作，再按任务 ID 取回结果。
 
 <a id="start"></a>
 
