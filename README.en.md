@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English** · [MIT](LICENSE) · [Quick start](#start) · [Full case study](examples/ieee_pinn_heat_conduction/README.md)
 
-Connect Antigravity or another local agent to your signed-in Codex CLI. Delegate a code review, experiment or plot, then use the MCP job ID to collect the result while the host handles other work.
+Let local agents delegate tasks to your signed-in Codex CLI through an agent skill, shell commands, or MCP. Delegate a code review, experiment or plot, then use the MCP job ID to collect the result while the host handles other work.
 
 <a id="start"></a>
 
