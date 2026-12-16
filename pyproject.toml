@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cc040303-codex-bridge"
+version = "0.1.0.dev0"
+description = "Delegate tasks to a local Codex CLI and poll background jobs over MCP stdio"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/Cc040303/codex-bridge"
+Issues = "https://github.com/Cc040303/codex-bridge/issues"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.20,<2"]
+
+[project.scripts]
+cc-codex-bridge = "cc040303_codex_bridge.bridge:main"
+cc-codex-bridge-mcp = "cc040303_codex_bridge.server:main"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"codex-bridge/scripts/bridge.py" = "cc040303_codex_bridge/bridge.py"
+"codex-bridge/scripts/server.py" = "cc040303_codex_bridge/server.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/codex-bridge/scripts/bridge.py", "/codex-bridge/scripts/server.py", "/LICENSE", "/pyproject.toml"]

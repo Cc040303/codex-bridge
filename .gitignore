@@ -33,3 +33,7 @@ scratch/
 # Local Codex state and runtime logs
 .codex/
 *.log
+
+# Local Python builds
+/build/
+/dist/
